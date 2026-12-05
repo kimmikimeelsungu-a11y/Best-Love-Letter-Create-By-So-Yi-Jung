@@ -1,0 +1,1635 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --rose-ink: #4a0e29;
+  --rose-sub: #7d244b;
+  --hot-pink: #ff2a85;
+  --bright-pink: #ff5ca8;
+  --baby-pink: #ffc2de;
+  --soft-rose: #ffe4f0;
+  --pearl-white: #fff9fc;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: var(--rose-ink);
+    background: radial-gradient(circle at 22% 18%, #fff4f9 0%, #ffd5e8 36%, #ffa6cf 72%, #ff79b8 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Custom love cursor hide on fine pointer devices only when active */
+@media (hover: hover) and (pointer: fine) {
+  .love-cursor-active,
+  .love-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Luminous glassmorphic proposal card (zero backdrop-filter over WebGL for silky SwiftShader & GPU perf) */
+.romantic-glass-card {
+  background:
+    radial-gradient(120% 85% at 15% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 240, 247, 0.90) 48%, rgba(255, 222, 238, 0.86) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 70px -18px rgba(190, 24, 93, 0.34),
+    0 12px 32px -10px rgba(255, 42, 133, 0.28),
+    0 0 44px rgba(255, 133, 192, 0.36),
+    inset 0 2px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -10px 24px rgba(255, 166, 207, 0.22);
+}
+
+.romantic-dock {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 234, 244, 0.90) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 32px -8px rgba(190, 24, 93, 0.28),
+    0 0 22px rgba(255, 92, 168, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Animated shimmering romantic gradient text */
+@keyframes romanticShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-romantic-shimmer {
+  background: linear-gradient(110deg, #7c0a3b 0%, #d81b60 28%, #ff2a85 52%, #c2185b 76%, #6d0b36 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: romanticShimmer 6s ease-in-out infinite;
+  text-wrap: balance;
+}
+
+/* Primary YES button sheen & glow */
+.btn-yes-radiant {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff1e7a 0%, #ff4c9b 48%, #e11d74 100%);
+  box-shadow:
+    0 14px 30px -8px rgba(225, 29, 116, 0.62),
+    0 0 24px rgba(255, 76, 155, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-yes-radiant:hover {
+  transform: translateY(-2px) scale(1.045);
+  box-shadow:
+    0 18px 36px -6px rgba(225, 29, 116, 0.72),
+    0 0 36px rgba(255, 42, 133, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.7);
+}
+
+.btn-yes-radiant:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.btn-yes-radiant::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+  animation: sheenSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* NO secondary frosted rose button */
+.btn-no-frosted {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 229, 241, 0.92) 100%);
+  border: 1.5px solid rgba(244, 114, 182, 0.55);
+  color: #831843;
+  box-shadow:
+    0 8px 20px -8px rgba(157, 23, 77, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease;
+}
+
+/* Ambient halo drift (pure compositor transform/opacity) */
+@keyframes floatAmbient {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.06);
+  }
+}
+
+.animate-ambient-glow {
+  animation: floatAmbient 9s ease-in-out infinite;
+}
+
+/* Floating music equalizer bars */
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+/* Floating love whisper drift */
+@keyframes loveNoteDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  18%,
+  82% {
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.animate-love-whisper {
+  animation: loveNoteDrift 7.5s ease-in-out infinite;
+}
+
+/* Heartbeat animation for loading emblem */
+@keyframes heartBeatSoft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(1.16);
+  }
+  30% {
+    transform: scale(1.02);
+  }
+  44% {
+    transform: scale(1.12);
+  }
+  64% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartBeatSoft 1.4s ease-in-out infinite;
+}
+
+/* Celebration rose sway */
+@keyframes roseSway {
+  0%,
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.07);
+  }
+}
+
+.animate-rose-sway {
+  animation: roseSway 3.6s ease-in-out infinite;
+}
+
+/* Soft focus rings for accessibility */
+button:focus-visible {
+  outline: 2.5px solid #e11d74;
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .text-romantic-shimmer,
+  .btn-yes-radiant::after,
+  .animate-ambient-glow,
+  .eq-bar,
+  .animate-love-whisper,
+  .animate-heartbeat,
+  .animate-rose-sway {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Independent 3-Tier Responsive Layout
+   - Desktop: 1024px and above (EXACT original design — kept unchanged)
+   - Tablet:  768px – 1023px
+   - Mobile:  767px and below (compact ~84% cards, rich 3D sky visibility)
+   ========================================================================== */
+
+/* 1. DESKTOP (1024px and above) — Preserved identically */
+@media (min-width: 1024px) {
+  .proposal-card-shell {
+    width: min(90vw, 452px);
+    border-radius: 28px;
+    padding: 20px 32px;
+  }
+  .proposal-card-gloss {
+    left: 2rem;
+    right: 2rem;
+  }
+  .proposal-kicker {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.25rem;
+  }
+  .proposal-heading {
+    font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+  }
+  .proposal-subtitle {
+    margin-top: 0.25rem;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .proposal-teddy-wrap {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .proposal-teddy-stage {
+    width: 11rem;   /* 176px (w-44) */
+    height: 10rem;  /* 160px (h-40) */
+  }
+  .proposal-reaction-row {
+    margin-top: 0.125rem;
+    height: 1.25rem;
+  }
+  .proposal-reaction-text {
+    font-size: 13px;
+  }
+  .proposal-reaction-hint {
+    font-size: 11px;
+  }
+  .proposal-divider {
+    margin-top: 0.625rem;
+    margin-bottom: 0.625rem;
+    width: 75%;
+  }
+  .proposal-question {
+    font-size: clamp(1.32rem, 3vw, 1.72rem);
+  }
+  .proposal-actions {
+    margin-top: 1.25rem;
+    gap: 1rem;
+  }
+  .proposal-btn-yes {
+    min-height: 46px;
+    min-width: 146px;
+    padding: 0.625rem 1.75rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .proposal-btn-no,
+  .proposal-btn-no-spacer {
+    min-height: 46px;
+    min-width: 126px;
+  }
+  .proposal-btn-no {
+    padding: 0.625rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  /* Celebration card — Desktop untouched */
+  .celebration-card-shell {
+    width: min(92vw, 540px);
+    border-radius: 32px;
+    padding: 28px 40px;
+  }
+  .celebration-card-gloss {
+    left: 2.5rem;
+    right: 2.5rem;
+  }
+  .celebration-rose-tl {
+    top: -1.5rem;
+    left: -1.25rem;
+  }
+  .celebration-rose-tr {
+    top: -1.5rem;
+    right: -1.25rem;
+  }
+  .celebration-rose-top-svg {
+    width: 4rem;
+    height: 4rem;
+  }
+  .celebration-rose-bottom {
+    display: block;
+    bottom: -1.25rem;
+  }
+  .celebration-rose-bl {
+    left: -1rem;
+  }
+  .celebration-rose-br {
+    right: -1rem;
+  }
+  .celebration-rose-bottom-svg {
+    width: 3rem;
+    height: 3rem;
+  }
+  .celebration-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.25rem;
+  }
+  .celebration-teddy-wrap {
+    margin-top: 0.375rem;
+    margin-bottom: 0.375rem;
+  }
+  .celebration-teddy-stage {
+    width: 12rem;  /* 192px (w-48) */
+    height: 11rem; /* 176px (h-44) */
+  }
+  .celebration-heading {
+    font-size: clamp(1.38rem, 3.1vw, 1.98rem);
+  }
+  .celebration-divider {
+    margin-top: 0.875rem;
+    margin-bottom: 0.875rem;
+    width: 66.6667%;
+  }
+  .celebration-subtext {
+    font-size: 1rem;
+    line-height: 1.625;
+  }
+  .celebration-actions {
+    margin-top: 1.5rem;
+    gap: 0.75rem;
+  }
+  .celebration-btn-primary {
+    min-height: 44px;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    gap: 0.5rem;
+  }
+  .celebration-btn-secondary {
+    min-height: 44px;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    gap: 0.375rem;
+  }
+
+  /* Music dock & love whispers — Desktop untouched */
+  .music-dock-aside {
+    bottom: 1rem;
+  }
+  .music-dock-bar {
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+  .music-dock-play {
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .music-dock-eq {
+    display: flex;
+  }
+  .music-dock-mute {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .love-whisper-wrap {
+    top: 1.25rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .love-whisper-text {
+    font-size: 1rem;
+  }
+}
+
+/* 2. TABLET (768px – 1023px) — Independent balanced mid-size layout */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .proposal-card-shell {
+    width: min(76vw, 424px);
+    border-radius: 26px;
+    padding: 18px 26px;
+  }
+  .proposal-card-gloss {
+    left: 1.75rem;
+    right: 1.75rem;
+  }
+  .proposal-kicker {
+    font-size: 0.7rem;
+    line-height: 1rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.2rem;
+  }
+  .proposal-heading {
+    font-size: 1.82rem;
+  }
+  .proposal-subtitle {
+    margin-top: 0.25rem;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .proposal-teddy-wrap {
+    margin-top: 0.375rem;
+    margin-bottom: 0.375rem;
+  }
+  .proposal-teddy-stage {
+    width: 9.75rem;  /* 156px */
+    height: 8.875rem; /* 142px */
+  }
+  .proposal-reaction-row {
+    margin-top: 0.125rem;
+    height: 1.2rem;
+  }
+  .proposal-reaction-text {
+    font-size: 12.5px;
+  }
+  .proposal-reaction-hint {
+    font-size: 11px;
+  }
+  .proposal-divider {
+    margin-top: 0.55rem;
+    margin-bottom: 0.55rem;
+    width: 74%;
+  }
+  .proposal-question {
+    font-size: 1.48rem;
+  }
+  .proposal-actions {
+    margin-top: 1.05rem;
+    gap: 0.875rem;
+  }
+  .proposal-btn-yes {
+    min-height: 46px;
+    min-width: 136px;
+    padding: 0.58rem 1.5rem;
+    font-size: 0.94rem;
+  }
+  .proposal-btn-no,
+  .proposal-btn-no-spacer {
+    min-height: 46px;
+    min-width: 118px;
+  }
+  .proposal-btn-no {
+    padding: 0.58rem 1.35rem;
+    font-size: 0.94rem;
+  }
+
+  /* Celebration card — Tablet */
+  .celebration-card-shell {
+    width: min(82vw, 492px);
+    border-radius: 28px;
+    padding: 22px 30px;
+  }
+  .celebration-card-gloss {
+    left: 2rem;
+    right: 2rem;
+  }
+  .celebration-rose-tl {
+    top: -1.3rem;
+    left: -1.05rem;
+  }
+  .celebration-rose-tr {
+    top: -1.3rem;
+    right: -1.05rem;
+  }
+  .celebration-rose-top-svg {
+    width: 3.35rem;
+    height: 3.35rem;
+  }
+  .celebration-rose-bottom {
+    display: block;
+    bottom: -1.05rem;
+  }
+  .celebration-rose-bl {
+    left: -0.9rem;
+  }
+  .celebration-rose-br {
+    right: -0.9rem;
+  }
+  .celebration-rose-bottom-svg {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .celebration-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.2rem;
+  }
+  .celebration-teddy-wrap {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+  .celebration-teddy-stage {
+    width: 10.5rem; /* 168px */
+    height: 9.5rem; /* 152px */
+  }
+  .celebration-heading {
+    font-size: 1.66rem;
+  }
+  .celebration-divider {
+    margin-top: 0.7rem;
+    margin-bottom: 0.7rem;
+    width: 66.6667%;
+  }
+  .celebration-subtext {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .celebration-actions {
+    margin-top: 1.25rem;
+    gap: 0.65rem;
+  }
+  .celebration-btn-primary {
+    min-height: 44px;
+    padding: 0.56rem 1.35rem;
+    font-size: 0.85rem;
+    gap: 0.45rem;
+  }
+  .celebration-btn-secondary {
+    min-height: 44px;
+    padding: 0.56rem 1.15rem;
+    font-size: 0.85rem;
+    gap: 0.35rem;
+  }
+
+  /* Music dock & love whispers — Tablet */
+  .music-dock-aside {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .music-dock-bar {
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+  }
+  .music-dock-play {
+    height: 2.25rem;
+    padding: 0 0.8rem;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+  }
+  .music-dock-eq {
+    display: flex;
+  }
+  .music-dock-mute {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .love-whisper-wrap {
+    top: max(1rem, env(safe-area-inset-top));
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .love-whisper-text {
+    font-size: 0.92rem;
+  }
+}
+
+/* 3. MOBILE (767px and below) — Compact ~84% card so 3D world shines around it */
+@media (max-width: 767.98px) {
+  .proposal-card-shell {
+    width: min(84vw, 336px);
+    border-radius: 22px;
+    padding: 12px 15px;
+  }
+  .proposal-card-gloss {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+  .proposal-kicker {
+    font-size: 10px;
+    line-height: 1.25;
+    letter-spacing: 0.12em;
+    margin-bottom: 2px;
+  }
+  .proposal-heading {
+    font-size: clamp(1.16rem, 5.1vw, 1.34rem);
+    line-height: 1.18;
+  }
+  .proposal-subtitle {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .proposal-teddy-wrap {
+    margin-top: 3px;
+    margin-bottom: 2px;
+  }
+  .proposal-teddy-stage {
+    width: 108px;
+    height: 96px;
+  }
+  .proposal-reaction-row {
+    margin-top: 1px;
+    height: 16px;
+  }
+  .proposal-reaction-text {
+    font-size: 11px;
+  }
+  .proposal-reaction-hint {
+    font-size: 10px;
+  }
+  .proposal-divider {
+    margin-top: 7px;
+    margin-bottom: 7px;
+    width: 72%;
+  }
+  .proposal-question {
+    font-size: clamp(1.04rem, 4.5vw, 1.18rem);
+    line-height: 1.24;
+  }
+  .proposal-actions {
+    margin-top: 11px;
+    gap: 10px;
+  }
+  .proposal-btn-yes {
+    min-height: 44px;
+    min-width: 106px;
+    padding: 8px 16px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .proposal-btn-no,
+  .proposal-btn-no-spacer {
+    min-height: 44px;
+    min-width: 92px;
+  }
+  .proposal-btn-no {
+    padding: 8px 14px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  /* Celebration card — Matching compact mobile sizing */
+  .celebration-card-shell {
+    width: min(85vw, 344px);
+    border-radius: 22px;
+    padding: 14px 15px;
+  }
+  .celebration-card-gloss {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+  .celebration-rose-tl {
+    top: -15px;
+    left: -12px;
+  }
+  .celebration-rose-tr {
+    top: -15px;
+    right: -12px;
+  }
+  .celebration-rose-top-svg {
+    width: 38px;
+    height: 38px;
+  }
+  .celebration-rose-bottom {
+    display: none;
+  }
+  .celebration-kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    margin-bottom: 2px;
+  }
+  .celebration-teddy-wrap {
+    margin-top: 2px;
+    margin-bottom: 2px;
+  }
+  .celebration-teddy-stage {
+    width: 112px;
+    height: 100px;
+  }
+  .celebration-heading {
+    font-size: clamp(1.02rem, 4.4vw, 1.18rem);
+    line-height: 1.2;
+  }
+  .celebration-divider {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    width: 68%;
+  }
+  .celebration-subtext {
+    font-size: 12px;
+    line-height: 1.42;
+  }
+  .celebration-actions {
+    margin-top: 12px;
+    gap: 8px;
+  }
+  .celebration-btn-primary {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .celebration-btn-secondary {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  /* Slim bottom music dock (< 7% viewport height) + safe-area awareness */
+  .music-dock-aside {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .music-dock-bar {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+  .music-dock-play {
+    height: 36px;
+    padding: 0 12px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .music-dock-eq {
+    display: none;
+  }
+  .music-dock-mute {
+    width: 36px;
+    height: 36px;
+  }
+  .love-whisper-wrap {
+    top: max(12px, env(safe-area-inset-top));
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .love-whisper-text {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}
+
+/* Extra-short mobile viewports (e.g. 320x568 SE or landscape phones) */
+@media (max-width: 767.98px) and (max-height: 620px) {
+  .proposal-card-shell,
+  .celebration-card-shell {
+    padding: 9px 13px;
+  }
+  .proposal-teddy-stage,
+  .celebration-teddy-stage {
+    width: 86px;
+    height: 76px;
+  }
+  .proposal-divider,
+  .celebration-divider {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+  .proposal-actions,
+  .celebration-actions {
+    margin-top: 8px;
+  }
+}
+
+/* ==========================================================================
+   Scratch Photo Surprise Page (Isu Raat) — Zero backdrop-filter over WebGL
+   ========================================================================== */
+
+.scratch-topbar {
+  background: linear-gradient(180deg, rgba(255, 246, 251, 0.98) 0%, rgba(255, 232, 243, 0.96) 100%);
+  box-shadow: 0 8px 24px -12px rgba(190, 24, 93, 0.26);
+}
+
+.scratch-back-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 230, 242, 0.92) 100%);
+  border: 1.5px solid rgba(244, 114, 182, 0.5);
+  box-shadow: 0 4px 12px -4px rgba(157, 23, 77, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Soft ivory-white & baby-pink aesthetic keepsake photo frame */
+.scratch-photo-frame {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 240, 247, 0.94) 55%, rgba(255, 224, 239, 0.91) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 20px 44px -18px rgba(190, 24, 93, 0.28),
+    0 8px 22px -10px rgba(255, 76, 155, 0.22),
+    0 0 26px rgba(255, 166, 207, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.scratch-photo-frame-revealed {
+  border-color: rgba(255, 182, 217, 0.98);
+  box-shadow:
+    0 24px 52px -16px rgba(225, 29, 116, 0.34),
+    0 0 36px rgba(255, 92, 168, 0.38),
+    inset 0 2px 2px rgba(255, 255, 255, 1);
+}
+
+.scratch-photo-well {
+  border: 1px solid rgba(244, 114, 182, 0.25);
+  box-shadow: inset 0 1px 8px rgba(190, 24, 93, 0.08);
+}
+
+/* Subtle pulsing hero glow the moment a card finishes revealing */
+@keyframes scratchGlowBurst {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.55), 0 0 34px rgba(255, 133, 192, 0.5);
+  }
+  45% {
+    transform: scale(1.025);
+    box-shadow: 0 0 0 10px rgba(255, 92, 168, 0), 0 0 58px rgba(255, 76, 155, 0.68);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 24px 52px -16px rgba(225, 29, 116, 0.34),
+      0 0 36px rgba(255, 92, 168, 0.38);
+  }
+}
+
+.scratch-frame-glow-burst {
+  animation: scratchGlowBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Soft pink sparkle flash over photo on auto-reveal */
+@keyframes scratchRevealFlash {
+  0% {
+    opacity: 0.78;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 179, 214, 0.72) 55%, rgba(255, 76, 155, 0.1) 100%);
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 0%, rgba(255, 179, 214, 0) 100%);
+    transform: scale(1.12);
+  }
+}
+
+.scratch-reveal-flash {
+  animation: scratchRevealFlash 0.68s ease-out forwards;
+}
+
+/* Tiny floating hearts rising gently around the revealed frame */
+@keyframes scratchRevealFloatHeart {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.5) rotate(-8deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-4px, -24px, 0) scale(1.08) rotate(8deg);
+  }
+  65% {
+    opacity: 0.92;
+    transform: translate3d(6px, -82px, 0) scale(1) rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-3px, -135px, 0) scale(0.75) rotate(10deg);
+  }
+}
+
+.scratch-reveal-float-heart {
+  color: #ff2a85;
+  will-change: transform, opacity;
+  animation: scratchRevealFloatHeart 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Animated back-and-forth hand / finger scratching demonstration */
+@keyframes scratchDemoGlide {
+  0%,
+  100% {
+    transform: translate3d(-30px, 5px, 0) rotate(-10deg) scale(1);
+  }
+  25% {
+    transform: translate3d(-8px, -8px, 0) rotate(2deg) scale(0.96);
+  }
+  50% {
+    transform: translate3d(28px, 3px, 0) rotate(10deg) scale(1);
+  }
+  75% {
+    transform: translate3d(4px, -7px, 0) rotate(-3deg) scale(0.96);
+  }
+}
+
+.scratch-demo-glide {
+  will-change: transform;
+  animation: scratchDemoGlide 2.2s ease-in-out infinite;
+}
+
+/* Gentle bobbing arrow pointing down at scratch foil */
+@keyframes scratchDemoArrow {
+  0%,
+  100% {
+    transform: translate3d(0, -2px, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.scratch-demo-arrow {
+  animation: scratchDemoArrow 1.25s ease-in-out infinite;
+}
+
+/* Show hand/mouse pointer on desktop fine pointers; finger-swipe on touch/mobile */
+.scratch-demo-pointer-desktop {
+  display: inline-flex;
+}
+.scratch-demo-pointer-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 767.98px) {
+  .scratch-demo-pointer-desktop {
+    display: none;
+  }
+  .scratch-demo-pointer-touch {
+    display: inline-flex;
+  }
+}
+
+/* Scratch Gallery Responsive Tiers */
+@media (min-width: 1024px) {
+  .scratch-back-btn {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+  }
+  .scratch-progress-text {
+    font-size: 0.9rem;
+  }
+  .scratch-hero-header {
+    max-width: 700px;
+    margin-bottom: 2.25rem;
+    padding: 18px 28px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, rgba(255, 252, 254, 0.84) 0%, rgba(255, 236, 245, 0.72) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 16px 40px -20px rgba(190, 24, 93, 0.24);
+  }
+  .scratch-hero-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.35rem;
+  }
+  .scratch-hero-title {
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+  }
+  .scratch-hero-subtitle {
+    margin-top: 0.5rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .scratch-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+    max-width: 1020px;
+  }
+  .scratch-card-last-desktop {
+    grid-column-start: 2;
+  }
+  .scratch-photo-frame {
+    border-radius: 22px;
+    padding: 11px 11px 12px;
+  }
+  .scratch-photo-well {
+    border-radius: 13px;
+  }
+  .scratch-photo-frame:hover {
+    transform: translateY(-3px);
+  }
+  .scratch-finale-card {
+    width: min(92vw, 560px);
+    border-radius: 30px;
+    padding: 28px 40px;
+  }
+  .scratch-finale-teddy {
+    width: 11rem;
+    height: 10rem;
+  }
+  .scratch-finale-title {
+    font-size: clamp(1.38rem, 2.4vw, 1.82rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .scratch-back-btn {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 0.8rem;
+  }
+  .scratch-progress-text {
+    font-size: 0.85rem;
+  }
+  .scratch-hero-header {
+    max-width: 600px;
+    margin-bottom: 1.75rem;
+    padding: 16px 22px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 252, 254, 0.84) 0%, rgba(255, 236, 245, 0.72) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 14px 36px -18px rgba(190, 24, 93, 0.22);
+  }
+  .scratch-hero-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+    margin-bottom: 0.25rem;
+  }
+  .scratch-hero-title {
+    font-size: 1.85rem;
+  }
+  .scratch-hero-subtitle {
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .scratch-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+    max-width: 660px;
+  }
+  .scratch-card-last-tablet {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.675rem);
+    justify-self: center;
+  }
+  .scratch-photo-frame {
+    border-radius: 20px;
+    padding: 10px 10px 11px;
+  }
+  .scratch-photo-well {
+    border-radius: 12px;
+  }
+  .scratch-finale-card {
+    width: min(84vw, 500px);
+    border-radius: 26px;
+    padding: 22px 28px;
+  }
+  .scratch-finale-teddy {
+    width: 9.5rem;
+    height: 8.5rem;
+  }
+  .scratch-finale-title {
+    font-size: 1.48rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .scratch-back-btn {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .scratch-progress-text {
+    font-size: 12px;
+  }
+  .scratch-hero-header {
+    width: min(88vw, 344px);
+    margin-bottom: 1.25rem;
+    padding: 12px 15px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 252, 254, 0.86) 0%, rgba(255, 236, 245, 0.76) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 28px -16px rgba(190, 24, 93, 0.22);
+  }
+  .scratch-hero-kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    margin-bottom: 2px;
+  }
+  .scratch-hero-title {
+    font-size: clamp(1.18rem, 5.2vw, 1.44rem);
+  }
+  .scratch-hero-subtitle {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.42;
+  }
+  .scratch-gallery-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    width: min(80vw, 312px);
+  }
+  .scratch-photo-frame {
+    border-radius: 18px;
+    padding: 8px 8px 10px;
+  }
+  .scratch-photo-well {
+    border-radius: 11px;
+  }
+  .scratch-finale-card {
+    width: min(85vw, 340px);
+    border-radius: 22px;
+    padding: 15px 15px;
+  }
+  .scratch-finale-teddy {
+    width: 108px;
+    height: 96px;
+  }
+  .scratch-finale-title {
+    font-size: clamp(1.04rem, 4.4vw, 1.22rem);
+  }
+}
+
+/* Wide mobile / landscape phones (540px – 767px): neat 2-column compact grid */
+@media (min-width: 540px) and (max-width: 767.98px) {
+  .scratch-hero-header {
+    width: min(90vw, 520px);
+  }
+  .scratch-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    width: min(90vw, 520px);
+  }
+  .scratch-card-last-tablet {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.5rem);
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-demo-glide,
+  .scratch-demo-arrow,
+  .scratch-reveal-float-heart,
+  .scratch-reveal-flash,
+  .scratch-frame-glow-burst,
+  .falling-rose-petal,
+  .love-wax-seal,
+  .love-envelope-aura,
+  .letter-open-heart,
+  .letter-edge-heart {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Creator Credit ("Created by So Yi Jung") — Subtle centered attribution
+   ========================================================================== */
+
+.creator-credit-floating {
+  bottom: max(5px, env(safe-area-inset-bottom));
+}
+
+.creator-credit-text {
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.creator-credit-light {
+  text-shadow:
+    0 1px 8px rgba(131, 24, 67, 0.55),
+    0 0 14px rgba(255, 182, 217, 0.72);
+}
+
+.creator-credit-rose {
+  text-shadow:
+    0 0 12px rgba(255, 166, 207, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Give the bottom music dock gentle vertical clearance above the centered floating credit line */
+@media (min-width: 1024px) {
+  [data-state='proposal'] .music-dock-aside,
+  [data-state='yes-transition'] .music-dock-aside {
+    bottom: 1.65rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  [data-state='proposal'] .music-dock-aside,
+  [data-state='yes-transition'] .music-dock-aside {
+    bottom: max(1.6rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .creator-credit-text {
+    font-size: 10px;
+  }
+  [data-state='proposal'] .music-dock-aside,
+  [data-state='yes-transition'] .music-dock-aside {
+    bottom: max(22px, calc(env(safe-area-inset-bottom) + 18px));
+  }
+}
+
+/* ==========================================================================
+   Scratch Gallery -> Love Letter 3-Second Transition & Veil
+   ========================================================================== */
+
+.scratch-countdown-banner {
+  background: linear-gradient(180deg, rgba(255, 252, 254, 0.96) 0%, rgba(255, 228, 241, 0.94) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 14px 32px -12px rgba(190, 24, 93, 0.32),
+    0 0 28px rgba(255, 130, 189, 0.42);
+}
+
+.scratch-letter-veil {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 248, 252, 0.88) 0%,
+    rgba(255, 206, 229, 0.72) 52%,
+    rgba(255, 128, 188, 0.56) 100%
+  );
+}
+
+/* ==========================================================================
+   Love Letter Page (Bengali Typography, Falling Petals, 3D Envelope, Paper)
+   ========================================================================== */
+
+.font-bengali {
+  font-family: 'Noto Serif Bengali', 'Playfair Display', Georgia, serif;
+}
+
+/* Slowly drifting SVG rose petals */
+@keyframes fallingRosePetal {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg) scale(0.95);
+  }
+  25% {
+    transform: translate3d(26px, 24vh, 0) rotate(68deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-18px, 54vh, 0) rotate(148deg) scale(0.92);
+  }
+  75% {
+    transform: translate3d(22px, 82vh, 0) rotate(225deg) scale(1);
+  }
+  100% {
+    transform: translate3d(-10px, 112vh, 0) rotate(310deg) scale(0.94);
+  }
+}
+
+.falling-rose-petal {
+  will-change: transform;
+  animation-name: fallingRosePetal;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Hero header card */
+.letter-hero-header {
+  max-width: 680px;
+  border-radius: 26px;
+  padding: 16px 26px;
+  background: linear-gradient(180deg, rgba(255, 252, 254, 0.88) 0%, rgba(255, 234, 244, 0.78) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 18px 42px -20px rgba(190, 24, 93, 0.25),
+    0 0 28px rgba(255, 182, 217, 0.35);
+}
+
+.letter-hero-title {
+  font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+}
+
+.letter-hero-subtitle {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.letter-teddy-wrap {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.letter-teddy-stage {
+  width: 9.75rem;
+  height: 8.75rem;
+}
+
+/* Animated 3D Perspective Sealed Envelope */
+.love-envelope-btn {
+  width: min(88vw, 392px);
+  perspective: 1100px;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.love-envelope-btn:hover:not(.is-opening) {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.love-envelope-btn:active:not(.is-opening) {
+  transform: translateY(-2px) scale(0.99);
+}
+
+@keyframes envelopeAuraPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+}
+
+.love-envelope-aura {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 42, 133, 0.34) 0%,
+    rgba(255, 166, 207, 0.24) 52%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  animation: envelopeAuraPulse 3.4s ease-in-out infinite;
+}
+
+.love-envelope-shell {
+  aspect-ratio: 360 / 232;
+  width: 100%;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 28px 60px -18px rgba(157, 23, 77, 0.38),
+    0 12px 28px -10px rgba(255, 42, 133, 0.28),
+    0 0 42px rgba(255, 179, 214, 0.45);
+}
+
+.love-envelope-back {
+  background: linear-gradient(160deg, #ffeaf4 0%, #ffc4df 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+}
+
+.love-envelope-peek {
+  z-index: 3;
+  background: linear-gradient(180deg, #fffefd 0%, #fff3f8 100%);
+  border: 1px solid rgba(244, 114, 182, 0.38);
+  box-shadow: 0 -4px 16px rgba(190, 24, 93, 0.12);
+  transform: translateY(0);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+
+.love-envelope-front {
+  z-index: 5;
+}
+
+.love-envelope-flap {
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: visible;
+}
+
+@keyframes waxSealBeat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow:
+      0 10px 22px -6px rgba(157, 23, 77, 0.52),
+      0 0 0 4px rgba(255, 255, 255, 0.48),
+      0 0 22px rgba(255, 42, 133, 0.55);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.07);
+    box-shadow:
+      0 12px 26px -6px rgba(157, 23, 77, 0.6),
+      0 0 0 6px rgba(255, 255, 255, 0.62),
+      0 0 32px rgba(255, 42, 133, 0.72);
+  }
+}
+
+.love-wax-seal {
+  background: radial-gradient(circle at 32% 28%, #ff6eb4 0%, #ff1e7a 48%, #b80d57 100%);
+  border: 2px solid rgba(255, 230, 242, 0.85);
+  animation: waxSealBeat 2.4s ease-in-out infinite;
+  transition: opacity 260ms ease, transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Opening transition state */
+.love-envelope-btn.is-opening .love-wax-seal {
+  animation: none;
+  opacity: 0;
+  transform: translate(-50%, -92%) scale(0.55);
+}
+
+.love-envelope-btn.is-opening .love-envelope-flap {
+  transform: rotateX(174deg);
+  z-index: 1;
+}
+
+.love-envelope-btn.is-opening .love-envelope-peek {
+  transform: translateY(-48%);
+}
+
+/* Hearts bursting up during envelope opening */
+@keyframes letterOpenHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.45) rotate(-8deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(-8px, -38px, 0) scale(1.12) rotate(10deg);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translate3d(10px, -118px, 0) scale(1) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-4px, -185px, 0) scale(0.7) rotate(12deg);
+  }
+}
+
+.letter-open-heart {
+  will-change: transform, opacity;
+  animation: letterOpenHeartFloat 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle drifting hearts along outer side margins of opened stationery */
+@keyframes letterEdgeDrift {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(0, 6px, 0) scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(0, -12px, 0) scale(1.12);
+  }
+}
+
+.letter-edge-heart {
+  will-change: transform, opacity;
+  animation-name: letterEdgeDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Tactile blush-ivory archival love letter stationery paper (zero external URLs, zero backdrop-filter) */
+.love-letter-paper {
+  border-radius: 26px;
+  padding: 2.5rem 2.75rem 2.35rem;
+  background-color: #fffafd;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 214, 234, 0.36) 0%, rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle at 88% 92%, rgba(255, 198, 225, 0.34) 0%, rgba(255, 255, 255, 0) 44%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(244, 114, 182, 0) 0px,
+      rgba(244, 114, 182, 0) 35px,
+      rgba(244, 114, 182, 0.065) 36px
+    ),
+    radial-gradient(rgba(190, 24, 93, 0.032) 0.75px, transparent 0.75px),
+    linear-gradient(170deg, #fffefe 0%, #fff6fa 52%, #ffedf5 100%);
+  background-size: 100% 100%, 100% 100%, 100% 36px, 14px 14px, 100% 100%;
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 28px 68px -20px rgba(157, 23, 77, 0.34),
+    0 12px 28px -10px rgba(255, 76, 155, 0.2),
+    0 0 46px rgba(255, 158, 205, 0.42),
+    inset 0 2px 2px rgba(255, 255, 255, 1);
+}
+
+.letter-paper-title {
+  font-size: clamp(1.32rem, 2.5vw, 1.85rem);
+}
+
+.letter-salutation {
+  font-size: 1.18rem;
+  line-height: 1.6;
+}
+
+.letter-paper-body {
+  font-size: 1.04rem;
+  line-height: 1.94;
+  letter-spacing: 0.004em;
+}
+
+/* Final Romantic Screen sizing (mirrors celebration card warmth & compactness) */
+.final-celebration-shell {
+  width: min(92vw, 560px);
+  border-radius: 30px;
+  padding: 2rem 2.5rem 1.65rem;
+}
+
+.final-celebration-heading {
+  font-size: clamp(1.38rem, 2.5vw, 1.92rem);
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .letter-hero-header {
+    max-width: 580px;
+    padding: 15px 22px;
+    border-radius: 22px;
+  }
+  .letter-hero-title {
+    font-size: 1.82rem;
+  }
+  .letter-teddy-stage {
+    width: 8.75rem;
+    height: 7.75rem;
+  }
+  .love-letter-paper {
+    padding: 2rem 2.15rem 1.95rem;
+    border-radius: 22px;
+  }
+  .letter-paper-body {
+    font-size: 1rem;
+    line-height: 1.88;
+  }
+  .final-celebration-shell {
+    width: min(82vw, 500px);
+    border-radius: 26px;
+    padding: 1.6rem 2rem 1.35rem;
+  }
+  .final-celebration-heading {
+    font-size: 1.52rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .letter-hero-header {
+    width: min(88vw, 344px);
+    padding: 12px 15px;
+    border-radius: 20px;
+  }
+  .letter-hero-title {
+    font-size: clamp(1.16rem, 5.1vw, 1.44rem);
+  }
+  .letter-hero-subtitle {
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .letter-teddy-wrap {
+    margin-top: 0.45rem;
+    margin-bottom: 0.45rem;
+  }
+  .letter-teddy-stage {
+    width: 112px;
+    height: 100px;
+  }
+  .love-envelope-btn {
+    width: min(84vw, 318px);
+  }
+  .love-letter-paper {
+    width: min(92vw, 366px);
+    border-radius: 20px;
+    padding: 1.6rem 1.25rem 1.45rem;
+  }
+  .letter-paper-title {
+    font-size: clamp(1.06rem, 4.5vw, 1.28rem);
+  }
+  .letter-salutation {
+    font-size: 1.02rem;
+  }
+  .letter-paper-body {
+    font-size: 0.92rem;
+    line-height: 1.86;
+  }
+  .final-celebration-shell {
+    width: min(85vw, 344px);
+    border-radius: 22px;
+    padding: 15px 15px 13px;
+  }
+  .final-celebration-heading {
+    font-size: clamp(1.08rem, 4.6vw, 1.28rem);
+    line-height: 1.28;
+  }
+}
+
+
+

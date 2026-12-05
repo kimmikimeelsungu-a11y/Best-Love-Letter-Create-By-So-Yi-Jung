@@ -1,0 +1,6 @@
+{
+  "name": "Forever Yours — 3D Love Proposal",
+  "description": "An interactive 3D romantic love proposal experience filled with floating pink hearts, an animated teddy bear, glowing particles, music, and a playful runaway proposal card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
